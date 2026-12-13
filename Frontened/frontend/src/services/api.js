@@ -2,7 +2,7 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:8000',
+  baseURL: 'https://heart-disease-prediction-model-t159.onrender.com',
   timeout: 15000,
   headers: {
     'Content-Type': 'application/json',
