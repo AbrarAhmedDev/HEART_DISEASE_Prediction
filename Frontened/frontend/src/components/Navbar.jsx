@@ -4,7 +4,8 @@ import { useLocation } from 'react-router-dom'
 const titles = {
   '/': 'Dashboard',
   '/prediction': 'Patient Assessment',
-  '/about': 'About CardioAI'
+  '/about': 'About CardioAI',
+  '/settings': 'Settings'
 }
 
 export default function Navbar() {

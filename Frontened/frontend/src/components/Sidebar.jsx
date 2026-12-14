@@ -1,10 +1,10 @@
-
 import { NavLink } from 'react-router-dom'
 import {
   HeartPulse,
   LayoutDashboard,
   Activity,
   Info,
+  Settings,
   ShieldCheck
 } from 'lucide-react'
 
@@ -12,6 +12,7 @@ const links = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/prediction', label: 'New Prediction', icon: Activity },
   { to: '/about', label: 'About System', icon: Info },
+  { to: '/settings', label: 'Settings', icon: Settings },
 ]
 
 export default function Sidebar() {
