@@ -1,5 +1,4 @@
-
-import { Bell, HeartPulse } from 'lucide-react'
+import { HeartPulse } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
 
 const titles = {
@@ -23,10 +22,6 @@ export default function Navbar() {
           <span className="status-dot" />
           AI System
         </span>
-
-        <button className="icon-button" aria-label="Notifications">
-          <Bell size={20} />
-        </button>
 
         <div className="profile-avatar">
           <HeartPulse size={21} />
