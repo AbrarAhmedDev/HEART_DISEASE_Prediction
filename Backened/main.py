@@ -7,7 +7,6 @@ import joblib
 import numpy as np
 
 BASE_DIR = Path(__file__).resolve().parent
-
 MODEL_PATH = BASE_DIR / "models" / "ann_model.pkl"
 
 model = joblib.load(MODEL_PATH)
@@ -18,9 +17,16 @@ app = FastAPI(
     version="1.0"
 )
 
+# CORS Configuration
+origins = [
+    "https://heart-disease-prediction-psi-rosy.vercel.app",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=origins,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"]
@@ -49,9 +55,16 @@ def home():
     }
 
 
+@app.get("/health")
+def health():
+    return {
+        "status": "healthy",
+        "model_loaded": model is not None
+    }
+
+
 @app.post("/predict")
 def predict(data: PatientData):
-
     try:
         features = np.array([[
             data.age,
